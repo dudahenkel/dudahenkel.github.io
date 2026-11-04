@@ -141,7 +141,7 @@ main { container-type: inline-size; }
   .sec-sobre { background: var(--preto); }
   .sobre-escuro { padding: 36px 24px 44px; }
   .sobre-titulo { font-size: 21cqw; line-height: 1.2; margin-bottom: 12px; white-space: nowrap; }
-  .sobre-texto { font-size: 17px; line-height: 1.5; letter-spacing: -.02em; text-align: justify; }
+  .sobre-texto { font-size: 17px; line-height: 1.5; letter-spacing: -.02em; }
   .sobre-texto + .sobre-texto { margin-top: 1.5em; }
   .sobre-texto p + p { margin-top: 1.5em; }
   .retrato { width: min(72cqw, 300px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin: 36px auto 0; }
@@ -157,7 +157,7 @@ main { container-type: inline-size; }
   .sec-projetos { background: var(--creme); color: #231f20; padding: 32px 20px 12px; }
   .projeto { display: flex; flex-direction: column; gap: 12px; padding-bottom: 52px; }
   .projeto-titulo { font-size: 13.5cqw; line-height: 1.05; letter-spacing: -.07em; font-weight: 700; color: var(--preto); }
-  .projeto-texto { font-size: 17px; line-height: 1.5; letter-spacing: -.02em; margin-bottom: 10px; text-align: justify; }
+  .projeto-texto { font-size: 17px; line-height: 1.5; letter-spacing: -.02em; margin-bottom: 10px; }
   .projeto-texto p + p { margin-top: 1em; }
   .projeto img { width: 100%; height: auto; }
   .capa { aspect-ratio: 1; object-fit: cover; border-radius: 34px; margin-bottom: 4px; }
