@@ -1,5 +1,5 @@
 (function () {
-  var paginas = Array.prototype.slice.call(document.querySelectorAll('.pagina'));
+  var secoes = Array.prototype.slice.call(document.querySelectorAll('.pagina'));
   var links = Array.prototype.slice.call(document.querySelectorAll('#menu a'));
   var botao = document.querySelector('.menu-botao');
 
@@ -9,17 +9,11 @@
     botao.setAttribute('aria-label', 'Abrir menu');
   }
 
-  function mostrar() {
-    var id = location.hash.slice(1);
-    var atual = paginas.filter(function (p) { return p.id === id; })[0] || paginas[0];
-    paginas.forEach(function (p) { p.hidden = p !== atual; });
+  function marcar(id) {
     links.forEach(function (a) {
-      if (a.getAttribute('href') === '#' + atual.id) a.setAttribute('aria-current', 'page');
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
-    document.title = atual.dataset.titulo;
-    fecharMenu();
-    window.scrollTo(0, 0);
   }
 
   botao.addEventListener('click', function () {
@@ -29,6 +23,15 @@
   });
   links.forEach(function (a) { a.addEventListener('click', fecharMenu); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecharMenu(); });
-  window.addEventListener('hashchange', mostrar);
-  mostrar();
+
+  // Destaca no menu a seção que está no meio da tela
+  function atualizar() {
+    var meio = window.innerHeight / 2;
+    var atual = secoes[0];
+    secoes.forEach(function (s) { if (s.getBoundingClientRect().top <= meio) atual = s; });
+    marcar(atual.id);
+  }
+  window.addEventListener('scroll', atualizar, { passive: true });
+  window.addEventListener('resize', atualizar);
+  atualizar();
 })();
